@@ -21,6 +21,11 @@ app.get("/", (req, res) => {
         message: "hello Rohan v2 👋"
     });
 });
+app.get("/node", (req, res) => {
+    return res.status(200).json({
+        message: "hello sir 👋"
+    });
+});
 
 // Start server
 app.listen(port, () => {
