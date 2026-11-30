@@ -1,0 +1,46 @@
+
+name: deploy to ec2
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Copy project files to EC2
+      - name: copy files to ec2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ubuntu
+          key: ${{ secrets.SSH_KEY }}
+          source: "./"
+          target: "/home/ubuntu/level5"
+          overwrite: true
+          rm: false
+          strip_components: 0
+          exclude: ".git,node_modules,.env"
+
+      # Step 3: Connect to EC2 and deploy
+      - name: deploy via ssh
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ubuntu
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /home/ubuntu/level5
+            git pull
+
+            sudo docker-compose down
+            sudo docker-compose up -d --build

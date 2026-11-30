@@ -18,7 +18,7 @@ app.get("/health", (req, res) => {
 // Home API
 app.get("/", (req, res) => {
     return res.status(200).json({
-        message: "hello Rohan 👋"
+        message: "hello Rohan v2 👋"
     });
 });
 
