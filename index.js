@@ -18,12 +18,12 @@ app.get("/health", (req, res) => {
 // Home API
 app.get("/", (req, res) => {
     return res.status(200).json({
-        message: "hello Rohan v2 👋"
+        message: "hello Rohan v3 👋"
     });
 });
 app.get("/node", (req, res) => {
     return res.status(200).json({
-        message: "hello sir jee 👋"
+        message: "hello sir 👋"
     });
 });
 
